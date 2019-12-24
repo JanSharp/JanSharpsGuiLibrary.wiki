@@ -10,6 +10,18 @@
 
 ## create
 
+#### Signature
+create(``LuaGuiElement`` parent_element, ``string`` class_name, ``string | nil`` name, ``any`` ...) -> ``GuiClassInst``
+
+#### Parameters
+* **parent_element**: The parent of the created [GuiClassInst](https://github.com/jan1i3/Jan1i3sGuiLibrary/wiki/Data-Structures#guiclassinst)'s ``elem``
+* **class_name**: The ``class_name`` of the [GuiClass](https://github.com/jan1i3/Jan1i3sGuiLibrary/wiki/Data-Structures#guiclass) used to create the [GuiClassInst](https://github.com/jan1i3/Jan1i3sGuiLibrary/wiki/Data-Structures#guiclassinst)
+* **name**: The ``name`` of the created [GuiClassInst](https://github.com/jan1i3/Jan1i3sGuiLibrary/wiki/Data-Structures#guiclassinst)
+* **...**: Parameters which will get passed to the [GuiClass](https://github.com/jan1i3/Jan1i3sGuiLibrary/wiki/Data-Structures#guiclass).create(...) function
+
+#### Returns
+A new [GuiClassInst](https://github.com/jan1i3/Jan1i3sGuiLibrary/wiki/Data-Structures#guiclassinst).
+
 ## add_child
 
 ## add_child_definition
