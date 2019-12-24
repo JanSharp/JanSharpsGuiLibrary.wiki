@@ -75,7 +75,7 @@ Instance of a ``GuiClass``. Gets created using a ``GuiClassInstDefinition``.
   -- plus the "passed_data", which is the optional second
   -- return value of GuiClass.create(...)
 
-  <metatable> = GuiClass, -- the class of this inst
+  <metatable> = GuiClass, -- the class of the inst
 }
 ```
 
