@@ -7,14 +7,16 @@ Instances are wrappers around actual ``LuaGuiElement``s; No instance can exist w
 Also no more than 1 instance can refer to the same ``LuaGuiElement``.
 
 ### Class
-classes define behavior of their instances. They
+Classes define behavior of their instances. They
 * define the layout of ``LuaGuiElement``s
 * handle gui events
 * handle class events
 * can define extra behavior/functions for their instances to use
 
 ### Gui Events
-all events which start with ``on_gui``, except ``on_gui_opened`` and ``on_gui_closed``.
+All [events](https://lua-api.factorio.com/latest/events.html) which start with ``on_gui``, except ``on_gui_opened`` and ``on_gui_closed``. When event handlers are defined, the ``_gui`` part gets cut out of the name for simplicity.
+
+(The ``on_click`` function of a class would handle the ``defines.events.on_gui_click`` event.)
 
 ### Class events
 * on_elem_created(``GuiClassInst`` self)
