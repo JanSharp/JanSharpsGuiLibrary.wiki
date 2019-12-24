@@ -1,0 +1,24 @@
+### Instances
+Mostly referred to as **inst**s.
+
+They are instances of classes, which means they inherit all functions and data the class has defined.
+
+Instances are wrappers around actual ``LuaGuiElement``s; No instance can exist without a corresponding ``LuaGuiElement``.
+Also no more than 1 instance can refer to the same ``LuaGuiElement``.
+
+### Class
+classes define behavior of their instances. They
+* define the layout of ``LuaGuiElement``s
+* handle gui events
+* handle class events
+* can define extra behavior/functions for their instances to use
+
+### Gui Events
+all events which start with ``on_gui``, except ``on_gui_opened`` and ``on_gui_closed``.
+
+### Class events
+* on_elem_created(``GuiClassInst`` self)
+* on_create(``GuiClassInst`` self)
+* on_destroy(``GuiClassInst`` self)
+
+to know exactly when these events get fired, see [Pipelines](https://github.com/jan1i3/Jan1i3sGuiLibrary/wiki/Pipelines).
