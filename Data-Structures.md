@@ -1,25 +1,29 @@
-# GuiClassInstDefinition
+## GuiClassInstDefinition
 This defines a ``GuiClassInst``. In the end this will get converted to a ``GuiClassInst``.
 
 ```lua
 {
   type = string, -- see basic-class-names.lua
 
-  children = {
+  children = nil | {
     GuiClassInstChildDefinition,
     ...
-    -- before LuaGuiElement.add(...) get's called, this table will be removed from the GuiClassInstDefinition
-    -- this is to make dealing with circular references easier (basically don't worry about them inside children).
-    -- afterwards, for every item add_child_table(parent, child) will be called
+    -- before LuaGuiElement.add(...) get's called, this table
+    -- will be removed from the GuiClassInstDefinition.
+    -- this is to make dealing with circular references easier
+    -- (basically don't worry about them inside children).
+
+    -- afterwards, for every item
+    -- add_child_definition(parent, child) will be called.
     -- where parent = inst
     -- and child = the respective GuiClassInstChildDefinition
   },
 
-  elem_mods = {
+  elem_mods = nil | {
     [string] = any, -- after the inst.elem has been created, for every
     ... -- item in this list inst.elem[key] = value will be executed
   },
-  style_mods = {
+  style_mods = nil | {
     [string] = any, -- just like elem_mods, but for inst.elem.style
     ...
   },
@@ -32,5 +36,104 @@ This defines a ``GuiClassInst``. In the end this will get converted to a ``GuiCl
 }
 ```
 
-# GuiClassInstChildDefinition
-This defines a child of an inst
+## GuiClassInstChildDefinition
+This defines a child of an inst.
+
+```lua
+{
+  class_name = string,
+  name = nil | string,
+  parent_pass_count = nil | integer,
+
+  -- every continuous integer key starting at 1 ascending
+  -- will be passed to GuiClass.create(...) in that order
+}
+```
+
+## GuiClassInst
+Instance of a ``GuiClass``. Gets created using a ``GuiClassInstDefinition``.
+
+```lua
+{
+  class_name = string,
+  name = nil | string,
+  parent = nil | GuiClassInst,
+  children = {
+    [string] = GuiClassInst, -- all named children
+    ...
+    [integer] = GuiClassInst, -- all unnamed children
+    ...
+  },
+  elem = LuaGuiElement,
+
+  [string] = GuiClassInst, -- all named children
+  ...
+
+  [any] = any,
+  ...
+  -- everything that was in the GuiClassinstDefinition
+  -- plus the "passed_data", which is the optional second
+  -- return value of GuiClass.create(...)
+}
+```
+
+## GuiClassDefinition
+A definition for a ``GuiClass`` (which it will turn into when registered).
+
+Relevant references:
+* [Class Events](https://github.com/jan1i3/Jan1i3sGuiLibrary/wiki/Terms#class-events)
+* [Gui Events](https://github.com/jan1i3/Jan1i3sGuiLibrary/wiki/Terms#gui-events)
+
+```lua
+{
+  class_name = string, -- unique
+  create = function(...) ->
+    (GuiClassInstDefinition, nil | {[any] = any, ...}),
+  -- called whenever a new instance of the class gets created
+  -- the second return value simply contains data that
+  -- will end up in the GuiClassInst.
+  -- this is required whenever a value cannot be passed to
+  -- the LuaGuiElement.add function,
+  -- like when having circular references
+
+
+  -- the class events
+  -- https://github.com/jan1i3/Jan1i3sGuiLibrary/wiki/Terms#class-events
+  on_elem_created = function(GuiClassInst self),
+  on_create = function(GuiClassInst self),
+  on_destroy = function(GuiClassInst self),
+
+  [event_name] = function(self, event),
+  ...
+  -- event handlers. on_click would be one for example
+  -- https://github.com/jan1i3/Jan1i3sGuiLibrary/wiki/Terms#gui-events
+
+  [any] = any,
+  ...
+  -- you can throw anything into this table,
+  -- remember it'll be a metatable for GuiClassInst s
+}
+```
+
+## GuiClass
+``GuiClassDefinition``s get converted to ``GuiClasse``s when registered.
+
+Relevant references:
+* [Gui Handler](https://github.com/jan1i3/Jan1i3sGuiLibrary/wiki/Gui-Handler)
+
+```lua
+{
+  -- <everything that was in the GuiClassDefinition
+  -- used to create the GuiClass>
+
+  __index = GuiClass, -- self
+
+  -- see respective functions for documentation
+  -- https://github.com/jan1i3/Jan1i3sGuiLibrary/wiki/Gui-Handler
+  add = function(parent, class_name, name, ...) -> inst,
+  add_definition = function(parent, child) -> inst,
+  add_children = function(parent, children),
+  destroy = function(inst),
+  got_destroyed = function(inst),
+}
+```
