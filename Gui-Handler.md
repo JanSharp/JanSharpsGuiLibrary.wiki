@@ -6,7 +6,24 @@
 * [destroy(inst)](https://github.com/jan1i3/Jan1i3sGuiLibrary/wiki/Gui-Handler#destroy): destroys inst and all of it's children
 * [got_destroyed(inst)](https://github.com/jan1i3/Jan1i3sGuiLibrary/wiki/Gui-Handler#got_destroyed): does the same as [destroy](https://github.com/jan1i3/Jan1i3sGuiLibrary/wiki/Gui-Handler#destroy), but you should use this instead when you would like to mark an inst as being destroyed because it's ``LuaGuiElement`` got invalidated
 * [register_class(class)](https://github.com/jan1i3/Jan1i3sGuiLibrary/wiki/Gui-Handler#register_class): registers a class, making it available to be created and added as ``GuiClassInst``s
-* [register_classes(classes)](https://github.com/jan1i3/Jan1i3sGuiLibrary/wiki/Gui-Handler#register_classes): calls [register_class](https://github.com/jan1i3/Jan1i3sGuiLibrary/wiki/Gui-Handler#register_class) for each ``GuiClassDefinition`` in classes
+* [register_classes(classes)](https://github.com/jan1i3/Jan1i3sGuiLibrary/wiki/Gui-Handler#register_classes): registers all classes, making them available to be created and added as ``GuiClassInst``s
+
+### Internal Functions
+* [create_base(parent_element, parent, class_name, name, parent_pass_count, ...) -> inst](https://github.com/jan1i3/Jan1i3sGuiLibrary/wiki/Gui-Handler#create_base): the internal function used to create ``GuiClassInst``s. This is here to not explain the same thing 3 times but always slightly different. Now instead it's just one - more complex - function, but 3 - less complex - functions
+
+
+## create_base
+
+#### Signature
+create_base(parent_element : [``LuaGuiElement``](https://lua-api.factorio.com/latest/LuaGuiElement.html), parent : [``GuiClassInst``](https://github.com/jan1i3/Jan1i3sGuiLibrary/wiki/Data-Structures#guiclassinst), class_name : ``string``, name : ``nil | string``, parent_pass_count : ``integer``, ... : ``any``) -> [``GuiClassInst``](https://github.com/jan1i3/Jan1i3sGuiLibrary/wiki/Data-Structures#guiclassinst)
+
+#### Parameters
+
+
+#### Returns
+
+
+#### Remarks
 
 
 ## create
@@ -23,6 +40,15 @@ create(parent_element : [``LuaGuiElement``](https://lua-api.factorio.com/latest/
 #### Returns
 A new [GuiClassInst](https://github.com/jan1i3/Jan1i3sGuiLibrary/wiki/Data-Structures#guiclassinst).
 
+#### Remarks
+Calls [create_base](https://github.com/jan1i3/Jan1i3sGuiLibrary/wiki/Gui-Handler#create_base) with the following parameters:
+* parent_element = ``parent``
+* parent = ``nil``
+* class_name = ``class_name``
+* name = ``name``
+* parent_pass_count = ``0``
+* ... = ``...``
+
 
 ## add_child
 
@@ -38,20 +64,117 @@ add_child(parent : [``GuiClassInst``](https://github.com/jan1i3/Jan1i3sGuiLibrar
 #### Returns
 A new [GuiClassInst](https://github.com/jan1i3/Jan1i3sGuiLibrary/wiki/Data-Structures#guiclassinst).
 
+#### Remarks
+Calls [create_base](https://github.com/jan1i3/Jan1i3sGuiLibrary/wiki/Gui-Handler#create_base) with the following parameters:
+* parent_element = ``parent.elem``
+* parent = ``parent``
+* class_name = ``class_name``
+* name = ``name``
+* parent_pass_count = ``0``
+* ... = ``...``
+
+And afterwards
+```lua
+if name then
+  parent.children[name] = inst
+  parent[name] = inst
+else
+  table.insert(parent.children, inst)
+end
+```
+
 
 ## add_child_definition
+
+#### Signature
+add_child_definition(parent : [``GuiClassInst``](https://github.com/jan1i3/Jan1i3sGuiLibrary/wiki/Data-Structures#guiclassinst), child : [``GuiClassInstChildDefinition``](https://github.com/jan1i3/Jan1i3sGuiLibrary/wiki/Data-Structures#guiclassinstchilddefinition)) -> [``GuiClassInst``](https://github.com/jan1i3/Jan1i3sGuiLibrary/wiki/Data-Structures#guiclassinst)
+
+#### Parameters
+* parent: The parent of the created [GuiClassInst](https://github.com/jan1i3/Jan1i3sGuiLibrary/wiki/Data-Structures#guiclassinst) (the ``inst.parent`` is ``parent`` and the ``inst.elem.parent`` is ``parent.elem``)
+* child: The definition of the [GuiClassInst](https://github.com/jan1i3/Jan1i3sGuiLibrary/wiki/Data-Structures#guiclassinst) to be created
+
+#### Returns
+A new [GuiClassInst](https://github.com/jan1i3/Jan1i3sGuiLibrary/wiki/Data-Structures#guiclassinst).
+
+#### Remarks
+Calls [create_base](https://github.com/jan1i3/Jan1i3sGuiLibrary/wiki/Gui-Handler#create_base) with the following parameters:
+* parent_element = ``parent.elem``
+* parent = ``parent``
+* class_name = ``child.class_name``
+* name = ``child.name``
+* parent_pass_count = ``child.parent_pass_count or 0``
+* ... = all values of ``child`` with ``integer`` keys starting at 1 ascending
+
+And afterwards
+```lua
+if name then
+  parent.children[name] = inst
+  parent[name] = inst
+else
+  table.insert(parent.children, inst)
+end
+```
 
 
 ## add_children
 
+#### Signature
+add_children(parent : [``GuiClassInst``](https://github.com/jan1i3/Jan1i3sGuiLibrary/wiki/Data-Structures#guiclassinst), children : [``GuiClassInstChildDefinition[]``](https://github.com/jan1i3/Jan1i3sGuiLibrary/wiki/Data-Structures#guiclassinstchilddefinition))
+
+#### Parameters
+* parent: The parent of all created [GuiClassInst](https://github.com/jan1i3/Jan1i3sGuiLibrary/wiki/Data-Structures#guiclassinst) (the ``inst.parent`` is ``parent`` and the ``inst.elem.parent`` is ``parent.elem``)
+* children: The definition of the [GuiClassInst](https://github.com/jan1i3/Jan1i3sGuiLibrary/wiki/Data-Structures#guiclassinst)s to be created
+
+#### Remarks
+Essentially calls [add_child_definition](https://github.com/jan1i3/Jan1i3sGuiLibrary/wiki/Gui-Handler#add_child_definition) for every [GuiClassInstChildDefinition](https://github.com/jan1i3/Jan1i3sGuiLibrary/wiki/Data-Structures#guiclassinstchilddefinition) in ``children``
+
 
 ## destroy
+
+#### Signature
+destroy(inst : [``GuiClassInst``](https://github.com/jan1i3/Jan1i3sGuiLibrary/wiki/Data-Structures#guiclassinst))
+
+#### Parameters
+* inst: The [GuiClassInst](https://github.com/jan1i3/Jan1i3sGuiLibrary/wiki/Data-Structures#guiclassinst) to be destroyed
+
+#### Remarks
+* calls ``inst:on_destroy()`` on every child recursively (starting at the most inner child)
+* destroys ``inst.elem`` if it is ``valid``
+* removes inst from it's parent's children, if it has a parent [``GuiClassInst``](https://github.com/jan1i3/Jan1i3sGuiLibrary/wiki/Data-Structures#guiclassinst)
+* internal cleanup
 
 
 ## got_destroyed
 
+#### Signature
+got_destroyed(inst : [``GuiClassInst``](https://github.com/jan1i3/Jan1i3sGuiLibrary/wiki/Data-Structures#guiclassinst))
+
+#### Parameters
+* inst: The [GuiClassInst](https://github.com/jan1i3/Jan1i3sGuiLibrary/wiki/Data-Structures#guiclassinst) which has been destroyed, but has not cleaned up yet
+
+#### Remarks
+It simply calls [destroy](https://github.com/jan1i3/Jan1i3sGuiLibrary/wiki/Gui-Handler#destroy). However this should still be used instead whenever an inst's elem has been invalidated.
+
 
 ## register_class
 
+#### Signature
+register_class(class : [``GuiClassDefinition``](https://github.com/jan1i3/Jan1i3sGuiLibrary/wiki/Data-Structures#guiclassdefinition))
+
+#### Parameters
+* class: The class to be registered and made available as a [GuiClass](https://github.com/jan1i3/Jan1i3sGuiLibrary/wiki/Data-Structures#guiclass)
+
+#### Remarks
+Converts the given [GuiClassDefinition](https://github.com/jan1i3/Jan1i3sGuiLibrary/wiki/Data-Structures#guiclassdefinition) to a [GuiClass](https://github.com/jan1i3/Jan1i3sGuiLibrary/wiki/Data-Structures#guiclass) by modifying the table. Anything asking for a ``class_name`` now accepts this class' name as a valid class name.
+
 
 ## register_classes
+
+#### Signature
+register_classes(classes : [``GuiClassDefinition[]``](https://github.com/jan1i3/Jan1i3sGuiLibrary/wiki/Data-Structures#guiclassdefinition))
+
+#### Parameters
+* classes: The classes to be registered and made available as [GuiClass](https://github.com/jan1i3/Jan1i3sGuiLibrary/wiki/Data-Structures#guiclass)es
+
+#### Remarks
+Calls [register_class](https://github.com/jan1i3/Jan1i3sGuiLibrary/wiki/Gui-Handler#register_class) for each ``GuiClassDefinition`` in ``classes``.
