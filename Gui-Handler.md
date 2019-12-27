@@ -1,3 +1,13 @@
+# General
+To get a general idea oh how this works:
+1. define a [``GuiClassDefinition``](https://github.com/jan1i3/Jan1i3sGuiLibrary/wiki/Data-Structures#guiclassdefinition)
+2. [register](https://github.com/jan1i3/Jan1i3sGuiLibrary/wiki/Gui-Handler#register_class) it, making it available as a [``GuiClass``](https://github.com/jan1i3/Jan1i3sGuiLibrary/wiki/Data-Structures#guiclass)
+3. use the [create](https://github.com/jan1i3/Jan1i3sGuiLibrary/wiki/Gui-Handler#create) function (or any of the add functions) to create a [GuiClassInst](https://github.com/jan1i3/Jan1i3sGuiLibrary/wiki/Data-Structures#guiclassinst) of said class
+4. use the [destroy](https://github.com/jan1i3/Jan1i3sGuiLibrary/wiki/Gui-Handler#destroy) function to destroy that instance again
+
+The biggest part is defining the [``GuiClassDefinition``](https://github.com/jan1i3/Jan1i3sGuiLibrary/wiki/Data-Structures#guiclassdefinition).
+
+
 # Functions
 * [create(parent_element, class_name, name, ...) -> inst](https://github.com/jan1i3/Jan1i3sGuiLibrary/wiki/Gui-Handler#create): creates a new ``GuiClassInst`` as a child of the given ``LuaGuiElement`` parent_element
 * [add_child(parent, class_name, name, ...) -> inst](https://github.com/jan1i3/Jan1i3sGuiLibrary/wiki/Gui-Handler#add_child): creates a new ``GuiClassInst`` as a child of the given ``LuaGuiInst`` parent
