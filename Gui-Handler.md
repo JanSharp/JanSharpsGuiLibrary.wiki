@@ -5,7 +5,7 @@ To get a general idea oh how this works:
 3. use the [create](https://github.com/jan1i3/Jan1i3sGuiLibrary/wiki/Gui-Handler#create) function (or any of the add functions) to create a [GuiClassInst](https://github.com/jan1i3/Jan1i3sGuiLibrary/wiki/Data-Structures#guiclassinst) of said class
 4. use the [destroy](https://github.com/jan1i3/Jan1i3sGuiLibrary/wiki/Gui-Handler#destroy) function to destroy that instance again
 
-The biggest part is defining the [``GuiClassDefinition``](https://github.com/jan1i3/Jan1i3sGuiLibrary/wiki/Data-Structures#guiclassdefinition).
+The biggest part is defining the [``GuiClassDefinition``](https://github.com/jan1i3/Jan1i3sGuiLibrary/wiki/Data-Structures#guiclassdefinition) and the [``GuiClassInstDefinition``](https://github.com/jan1i3/Jan1i3sGuiLibrary/wiki/Data-Structures#guiclassinstdefinition) in it's create function.
 
 
 # Functions
