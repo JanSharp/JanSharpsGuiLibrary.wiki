@@ -18,12 +18,39 @@
 create_base(parent_element : [``LuaGuiElement``](https://lua-api.factorio.com/latest/LuaGuiElement.html), parent : [``GuiClassInst``](https://github.com/jan1i3/Jan1i3sGuiLibrary/wiki/Data-Structures#guiclassinst), class_name : ``string``, name : ``nil | string``, parent_pass_count : ``integer``, ... : ``any``) -> [``GuiClassInst``](https://github.com/jan1i3/Jan1i3sGuiLibrary/wiki/Data-Structures#guiclassinst)
 
 #### Parameters
-
+* parent_element: The parent of the created [GuiClassInst](https://github.com/jan1i3/Jan1i3sGuiLibrary/wiki/Data-Structures#guiclassinst)'s ``elem``
+* parent:  The parent of the created [GuiClassInst](https://github.com/jan1i3/Jan1i3sGuiLibrary/wiki/Data-Structures#guiclassinst)
+* class_name: The ``class_name`` of the [GuiClass](https://github.com/jan1i3/Jan1i3sGuiLibrary/wiki/Data-Structures#guiclass) used to create the [GuiClassInst](https://github.com/jan1i3/Jan1i3sGuiLibrary/wiki/Data-Structures#guiclassinst)
+* name: The ``name`` of the created [GuiClassInst](https://github.com/jan1i3/Jan1i3sGuiLibrary/wiki/Data-Structures#guiclassinst)
+* parent_pass_count: How many parents (layers) to pass for the created [GuiClassInst](https://github.com/jan1i3/Jan1i3sGuiLibrary/wiki/Data-Structures#guiclassinst)'s ``passed_parent`` (1 means ``passed_parent`` will be ``inst.parent.parent``)
+* ...: Parameters which will get passed to the [GuiClass](https://github.com/jan1i3/Jan1i3sGuiLibrary/wiki/Data-Structures#guiclass).create(...) function
 
 #### Returns
-
+A new [GuiClassInst](https://github.com/jan1i3/Jan1i3sGuiLibrary/wiki/Data-Structures#guiclassinst).
 
 #### Remarks
+There is very little validation - the only thing validated is the ``class_name``, if anything else has bad data, random errors will occur.
+
+This function does the following in the following order:
+* gets ``class`` using ``class_name``
+* calls ``local inst, passed_data = class.create(...)``
+* **``setmetatable(inst, class)``**
+* ``local children = inst.children``
+* ``inst.children = {}``
+* ``inst.class_name = class_name``
+* ``inst.name = name``
+* ``inst.elem = parent_element.add(inst)``
+* ``inst.parent = parent``
+* writes ``passed_data`` to ``inst`` (if not ``nil``)
+* evaluates ``passed_parent``
+* if ``inst`` has a ``parent`` and a ``name`` then ``inst.passed_parent[name] = inst``
+* **applies ``elem_mods``**
+* **applies ``style_mods``**
+* **calls ``inst:on_elem_created()`` if it exists**
+* (adds event handlers)
+* calls [add_children](https://github.com/jan1i3/Jan1i3sGuiLibrary/wiki/Gui-Handler#add_children) where ``parent`` is ``inst`` and ``children`` is ``children``
+* **calls ``inst:on_create()`` if it exists**
+* returns ``inst``
 
 
 ## create
@@ -140,7 +167,7 @@ destroy(inst : [``GuiClassInst``](https://github.com/jan1i3/Jan1i3sGuiLibrary/wi
 #### Remarks
 * calls ``inst:on_destroy()`` on every child recursively (starting at the most inner child)
 * destroys ``inst.elem`` if it is ``valid``
-* removes inst from it's parent's children, if it has a parent [``GuiClassInst``](https://github.com/jan1i3/Jan1i3sGuiLibrary/wiki/Data-Structures#guiclassinst)
+* if ``inst`` has a ``parent`` [``GuiClassInst``](https://github.com/jan1i3/Jan1i3sGuiLibrary/wiki/Data-Structures#guiclassinst), removes ``inst`` from it's ``parent``'s children (and from ``parent`` and ``passed_parent`` directly if ``inst`` has a ``name``)
 * internal cleanup
 
 
