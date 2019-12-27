@@ -57,7 +57,7 @@ This function does the following in the following order:
 * **applies ``elem_mods``**
 * **applies ``style_mods``**
 * **calls ``inst:on_elem_created()`` if it exists**
-* (adds event handlers)
+* subscribes event handlers (uses the [``GuiClass``](https://github.com/jan1i3/Jan1i3sGuiLibrary/wiki/Data-Structures#guiclass)'s ``event_conditions``)
 * calls [add_children](https://github.com/jan1i3/Jan1i3sGuiLibrary/wiki/Gui-Handler#add_children) where ``parent`` is ``inst`` and ``children`` is ``children``
 * **calls ``inst:on_create()`` if it exists**
 * returns ``inst``
