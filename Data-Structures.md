@@ -53,6 +53,8 @@ This defines a child of an inst.
 ## GuiClassInst
 Instance of a ``GuiClass``. Gets created using a ``GuiClassInstDefinition``.
 
+All ``GuiClassInst``s are stored in factorio's ``global``. They are the only data structure stored in said ``gobal``.
+
 ```lua
 {
   class_name = string,
