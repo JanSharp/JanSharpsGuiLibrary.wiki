@@ -17,7 +17,7 @@ Takes 2 parameters:
 
 
 ## Event Handlers
-Every class has event handlers registered for every event relevant to it's type (see ``basic-class-event-map.lua``). Upon creation of a [``GuiClassInst``](https://github.com/jan1i3/Jan1i3sGuiLibrary/wiki/Data-Structures#guiclassinst) it will look for a function on the ``passed_parent`` with the name ``<event_name>_<name_of_the_basic_class>`` and will only subscribe an event handler if that function exists (using ``event_condition``s).
+Every class has event handlers registered for every event relevant to it's type (see [``basic-class-event-map.lua``](https://github.com/jan1i3/Jan1i3sGuiLibrary/blob/master/basic-class-event-map.lua)). Upon creation of a [``GuiClassInst``](https://github.com/jan1i3/Jan1i3sGuiLibrary/wiki/Data-Structures#guiclassinst) it will look for a function on the ``passed_parent`` with the name ``<event_name>_<name_of_the_basic_class>`` and will only subscribe an event handler if that function exists (using ``event_condition``s).
 
 Then, once an event fires, the respective function on the ``passed_parent`` will be called with the following arguments:
 1. ``passed_parent``: the ``passed_parent`` itself
