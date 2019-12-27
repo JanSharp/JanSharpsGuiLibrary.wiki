@@ -18,3 +18,4 @@ These pages go into detail about specific parts of the library. if you wish to h
 * [Data Structures](https://github.com/jan1i3/Jan1i3sGuiLibrary/wiki/Data-Structures): Data Structures needed to use the library
 * [Gui Handler](https://github.com/jan1i3/Jan1i3sGuiLibrary/wiki/Gui-Handler): Documentation of functions in the ``gui-handler.lua``
 * [Basic Classes](https://github.com/jan1i3/Jan1i3sGuiLibrary/wiki/Basic-Classes): Documentation of the implementations of ``basic-classes.lua``
+* [Examples](https://github.com/jan1i3/Jan1i3sGuiLibrary/wiki/Examples): Examples of the library in use
