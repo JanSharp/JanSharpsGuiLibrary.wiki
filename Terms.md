@@ -19,8 +19,8 @@ All [events](https://lua-api.factorio.com/latest/events.html) which start with `
 (The ``on_click`` function of a class would handle the ``defines.events.on_gui_click`` event.)
 
 ## Class events
-* on_elem_created(``GuiClassInst`` self)
-* on_create(``GuiClassInst`` self)
-* on_destroy(``GuiClassInst`` self)
+* on_elem_created(self : [``GuiClassInst``](https://github.com/jan1i3/Jan1i3sGuiLibrary/wiki/Data-Structures#guiclassinst))
+* on_create(self : [``GuiClassInst``](https://github.com/jan1i3/Jan1i3sGuiLibrary/wiki/Data-Structures#guiclassinst))
+* on_destroy(self : [``GuiClassInst``](https://github.com/jan1i3/Jan1i3sGuiLibrary/wiki/Data-Structures#guiclassinst))
 
-to know exactly when these events get fired, see [Pipelines](https://github.com/jan1i3/Jan1i3sGuiLibrary/wiki/Pipelines).
+To know when exactly these events get fired, see [Gui Handler](https://github.com/jan1i3/Jan1i3sGuiLibrary/wiki/Gui-Handler) (specifically [create_base](https://github.com/jan1i3/Jan1i3sGuiLibrary/wiki/Gui-Handler#create_base) and [destroy](https://github.com/jan1i3/Jan1i3sGuiLibrary/wiki/Gui-Handler#destroy)).
