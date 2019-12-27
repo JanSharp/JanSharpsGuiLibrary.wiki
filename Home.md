@@ -17,5 +17,4 @@ These pages go into detail about specific parts of the library. if you wish to h
 * [Library Setup](https://github.com/jan1i3/Jan1i3sGuiLibrary/wiki/Library-Setup): How to initially setup the library for use
 * [Data Structures](https://github.com/jan1i3/Jan1i3sGuiLibrary/wiki/Data-Structures): Data Structures needed to use the library
 * [Gui Handler](https://github.com/jan1i3/Jan1i3sGuiLibrary/wiki/Gui-Handler): Documentation of functions in the ``gui-handler.lua``
-* [Pipelines](https://github.com/jan1i3/Jan1i3sGuiLibrary/wiki/Pipelines): Documentation of the order things happen in for Gui Handler functions (where needed)
 * [Basic classes](https://github.com/jan1i3/Jan1i3sGuiLibrary/wiki/Basic-classes): Documentation of the implementations of ``basic-classes.lua``
