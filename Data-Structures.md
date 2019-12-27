@@ -106,6 +106,19 @@ Relevant references:
   on_elem_created = function(GuiClassInst self),
   on_create = function(GuiClassInst self),
   on_destroy = function(GuiClassInst self),
+  
+  
+  event_conditions = nil | {
+    [event_name] = any | function(self) -> bool,
+    ...
+    -- if these are literals, they will get evaluated upon registering the class
+    -- (i only see this being useful for debugging)
+    
+    -- if it is a function, the function will be called when an inst gets created
+    -- if it returns true, the event handler gets subscribed, otherwise not
+
+    -- these also get evaluated on_load, so make sure this is deterministic
+  },
 
   [event_name] = function(self, event),
   ...
