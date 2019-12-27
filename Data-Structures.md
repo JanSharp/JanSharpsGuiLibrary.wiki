@@ -132,10 +132,10 @@ Relevant references:
 
   -- see respective functions for documentation
   -- https://github.com/jan1i3/Jan1i3sGuiLibrary/wiki/Gui-Handler
-  add = function(parent, class_name, name, ...) -> inst,
-  add_definition = function(parent, child) -> inst,
-  add_children = function(parent, children),
-  destroy = function(inst),
-  got_destroyed = function(inst),
+  add = function(parent, class_name, name, ...) -> inst, -- gui_handler.add_child
+  add_definition = function(parent, child) -> inst, -- gui_handler.add_child_definition
+  add_children = function(parent, children), -- gui_handler.add_children
+  destroy = function(inst), -- gui_handler.destroy
+  got_destroyed = function(inst), -- gui_handler.got_destroyed
 }
 ```
