@@ -7,6 +7,15 @@ To get a general idea oh how this works:
 
 The biggest part is defining the [``GuiClassDefinition``](https://github.com/jan1i3/Jan1i3sGuiLibrary/wiki/Data-Structures#guiclassdefinition) and the [``GuiClassInstDefinition``](https://github.com/jan1i3/Jan1i3sGuiLibrary/wiki/Data-Structures#guiclassinstdefinition) in it's create function.
 
+All functions are meant to be called wherever modifying the game state is fine, except the ``register_class`` and ``register_classes`` functions; They can technically be called at any time, but must be called in mod startup/initialization for proper on_load.
+
+
+## on_load
+(the on_load is handled by the library, no on_load function needs calling)
+
+All ``GuiClassInst``s which existed when saving get their metatables set again and their event handlers resubscribed.
+This means all ``GuiClass``es must exist _before_ on_load.
+
 
 # Functions
 * [create(parent_element, class_name, name, ...) -> inst](https://github.com/jan1i3/Jan1i3sGuiLibrary/wiki/Gui-Handler#create): creates a new ``GuiClassInst`` as a child of the given ``LuaGuiElement`` parent_element
@@ -56,10 +65,10 @@ This function does the following in the following order:
 * if ``inst`` has a ``parent`` and a ``name`` then ``inst.passed_parent[name] = inst``
 * **applies ``elem_mods``**
 * **applies ``style_mods``**
-* **calls ``inst:on_elem_created()`` if it exists**
+* **calls ``class.on_elem_created(inst)`` if it exists**
 * subscribes event handlers (uses the [``GuiClass``](https://github.com/jan1i3/Jan1i3sGuiLibrary/wiki/Data-Structures#guiclass)'s ``event_conditions``)
 * calls [add_children](https://github.com/jan1i3/Jan1i3sGuiLibrary/wiki/Gui-Handler#add_children) where ``parent`` is ``inst`` and ``children`` is ``children``
-* **calls ``inst:on_create()`` if it exists**
+* **calls ``class.on_create(inst)`` if it exists**
 * returns ``inst``
 
 
