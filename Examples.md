@@ -2,12 +2,12 @@
 Note that all examples are isolated.
 
 The examples (will) cover all features of the library
-* [hello world](https://github.com/JanSharp/Jan1i3sGuiLibrary/wiki/Examples#hello-world)
-* [elem and style mods](https://github.com/JanSharp/Jan1i3sGuiLibrary/wiki/Examples#elem-and-style-mods)
-* [parameters](https://github.com/JanSharp/Jan1i3sGuiLibrary/wiki/Examples#parameters)
-* [simple events](https://github.com/JanSharp/Jan1i3sGuiLibrary/wiki/Examples#simple-events)
-* [basic classes](https://github.com/JanSharp/Jan1i3sGuiLibrary/wiki/Examples#basic-classes)
-* [passed parent](https://github.com/JanSharp/Jan1i3sGuiLibrary/wiki/Examples#passed-parent)
+* [hello world](https://github.com/JanSharp/JanSharpsGuiLibrary/wiki/Examples#hello-world)
+* [elem and style mods](https://github.com/JanSharp/JanSharpsGuiLibrary/wiki/Examples#elem-and-style-mods)
+* [parameters](https://github.com/JanSharp/JanSharpsGuiLibrary/wiki/Examples#parameters)
+* [simple events](https://github.com/JanSharp/JanSharpsGuiLibrary/wiki/Examples#simple-events)
+* [basic classes](https://github.com/JanSharp/JanSharpsGuiLibrary/wiki/Examples#basic-classes)
+* [passed parent](https://github.com/JanSharp/JanSharpsGuiLibrary/wiki/Examples#passed-parent)
 
 **More to come!**
 
@@ -18,7 +18,7 @@ The examples (will) cover all features of the library
 -- registering a class (see 1)
 -- creating a class (see 2)
 
-local gui_handler = require("__Jan1i3sGuiLibrary__/gui-handler")
+local gui_handler = require("__JanSharpsGuiLibrary__/gui-handler")
 
 gui_handler.register_class{ -- 1
   class_name = "hello-world",
@@ -46,7 +46,7 @@ end)
 -- use of elem_mods (see 1)
 -- use of style_mods (see 2)
 
-local gui_handler = require("__Jan1i3sGuiLibrary__/gui-handler")
+local gui_handler = require("__JanSharpsGuiLibrary__/gui-handler")
 
 gui_handler.register_class{
   class_name = "hello-world",
@@ -81,7 +81,7 @@ end)
 -- new:
 -- use of parameters (see 1)
 
-local gui_handler = require("__Jan1i3sGuiLibrary__/gui-handler")
+local gui_handler = require("__JanSharpsGuiLibrary__/gui-handler")
 
 gui_handler.register_class{
   class_name = "hello-world",
@@ -115,7 +115,7 @@ end)
 -- on_click event handling (see 2)
 -- use of children (in simple-events class) (see 3)
 
-local gui_handler = require("__Jan1i3sGuiLibrary__/gui-handler")
+local gui_handler = require("__JanSharpsGuiLibrary__/gui-handler")
 
 gui_handler.register_class{ -- 1
   class_name = "simple-button",
@@ -165,8 +165,8 @@ end)
 -- use of basic class event handling (see 2)
 -- use of GuiClassInstChildDefinition parameters (see 3)
 
-local gui_handler = require("__Jan1i3sGuiLibrary__/gui-handler")
-require("__Jan1i3sGuiLibrary__/basic-classes")
+local gui_handler = require("__JanSharpsGuiLibrary__/gui-handler")
+require("__JanSharpsGuiLibrary__/basic-classes")
 
 gui_handler.register_class{
   class_name = "basic-classes",
@@ -208,8 +208,8 @@ end)
 -- in combination with basic classes (see 2 x2)
 -- destroy function (see 3)
 
-local gui_handler = require("__Jan1i3sGuiLibrary__/gui-handler")
-require("__Jan1i3sGuiLibrary__/basic-classes")
+local gui_handler = require("__JanSharpsGuiLibrary__/gui-handler")
+require("__JanSharpsGuiLibrary__/basic-classes")
 
 gui_handler.register_class{
   class_name = "passed-parent",
