@@ -2,12 +2,12 @@
 Note that all examples are isolated.
 
 The examples (will) cover all features of the library
-* [hello world](https://github.com/jan1i3/Jan1i3sGuiLibrary/wiki/Examples#hello-world)
-* [elem and style mods](https://github.com/jan1i3/Jan1i3sGuiLibrary/wiki/Examples#elem-and-style-mods)
-* [parameters](https://github.com/jan1i3/Jan1i3sGuiLibrary/wiki/Examples#parameters)
-* [simple events](https://github.com/jan1i3/Jan1i3sGuiLibrary/wiki/Examples#simple-events)
-* [basic classes](https://github.com/jan1i3/Jan1i3sGuiLibrary/wiki/Examples#basic-classes)
-* [passed parent](https://github.com/jan1i3/Jan1i3sGuiLibrary/wiki/Examples#passed-parent)
+* [hello world](https://github.com/JanSharp/Jan1i3sGuiLibrary/wiki/Examples#hello-world)
+* [elem and style mods](https://github.com/JanSharp/Jan1i3sGuiLibrary/wiki/Examples#elem-and-style-mods)
+* [parameters](https://github.com/JanSharp/Jan1i3sGuiLibrary/wiki/Examples#parameters)
+* [simple events](https://github.com/JanSharp/Jan1i3sGuiLibrary/wiki/Examples#simple-events)
+* [basic classes](https://github.com/JanSharp/Jan1i3sGuiLibrary/wiki/Examples#basic-classes)
+* [passed parent](https://github.com/JanSharp/Jan1i3sGuiLibrary/wiki/Examples#passed-parent)
 
 **More to come!**
 
