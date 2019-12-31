@@ -19,8 +19,8 @@ All [events](https://lua-api.factorio.com/latest/events.html) which start with `
 (The ``on_click`` function of a class would handle the ``defines.events.on_gui_click`` event.)
 
 ## Class events
-* on_elem_created(self : [``GuiClassInst``](https://github.com/jan1i3/Jan1i3sGuiLibrary/wiki/Data-Structures#guiclassinst)): do something upon creation before children get added
-* on_create(self : [``GuiClassInst``](https://github.com/jan1i3/Jan1i3sGuiLibrary/wiki/Data-Structures#guiclassinst)): do something upon creation after children got added
-* on_destroy(self : [``GuiClassInst``](https://github.com/jan1i3/Jan1i3sGuiLibrary/wiki/Data-Structures#guiclassinst)): do something upon deletion
+* on_elem_created(self : [``GuiClassInst``](https://github.com/JanSharp/Jan1i3sGuiLibrary/wiki/Data-Structures#guiclassinst)): do something upon creation before children get added
+* on_create(self : [``GuiClassInst``](https://github.com/JanSharp/Jan1i3sGuiLibrary/wiki/Data-Structures#guiclassinst)): do something upon creation after children got added
+* on_destroy(self : [``GuiClassInst``](https://github.com/JanSharp/Jan1i3sGuiLibrary/wiki/Data-Structures#guiclassinst)): do something upon deletion
 
-To know when exactly these events get fired, see [Gui Handler](https://github.com/jan1i3/Jan1i3sGuiLibrary/wiki/Gui-Handler) (specifically [create_base](https://github.com/jan1i3/Jan1i3sGuiLibrary/wiki/Gui-Handler#create_base) and [destroy](https://github.com/jan1i3/Jan1i3sGuiLibrary/wiki/Gui-Handler#destroy)).
+To know when exactly these events get fired, see [Gui Handler](https://github.com/JanSharp/Jan1i3sGuiLibrary/wiki/Gui-Handler) (specifically [create_base](https://github.com/JanSharp/Jan1i3sGuiLibrary/wiki/Gui-Handler#create_base) and [destroy](https://github.com/JanSharp/Jan1i3sGuiLibrary/wiki/Gui-Handler#destroy)).
