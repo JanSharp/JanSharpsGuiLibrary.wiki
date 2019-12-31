@@ -1,4 +1,4 @@
-# Welcome to Jan1i3's Gui Library!
+# Welcome to JanSharp's Gui Library!
 
 This library is _control stage only_, it provides:
 * A ``gui-handler``
