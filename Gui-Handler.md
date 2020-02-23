@@ -1,5 +1,5 @@
 # General
-To get a general idea oh how this works:
+To get a general idea of how this works:
 1. define a [``GuiClassDefinition``](https://github.com/JanSharp/Jan1i3sGuiLibrary/wiki/Data-Structures#guiclassdefinition)
 2. [register](https://github.com/JanSharp/Jan1i3sGuiLibrary/wiki/Gui-Handler#register_class) it, making it available as a [``GuiClass``](https://github.com/JanSharp/Jan1i3sGuiLibrary/wiki/Data-Structures#guiclass)
 3. use the [create](https://github.com/JanSharp/Jan1i3sGuiLibrary/wiki/Gui-Handler#create) function (or any of the add functions) to create a [GuiClassInst](https://github.com/JanSharp/Jan1i3sGuiLibrary/wiki/Data-Structures#guiclassinst) of said class
