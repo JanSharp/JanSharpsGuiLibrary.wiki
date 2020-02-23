@@ -85,8 +85,8 @@ All ``GuiClassInst``s are stored in factorio's ``global``. They are the only dat
 A definition for a ``GuiClass`` (which it will turn into when registered).
 
 Relevant references:
-* [Class Events](https://github.com/JanSharp/Jan1i3sGuiLibrary/wiki/Terms#class-events)
-* [Gui Events](https://github.com/JanSharp/Jan1i3sGuiLibrary/wiki/Terms#gui-events)
+* [Class Events](https://github.com/JanSharp/JanSharpsGuiLibrary/wiki/Terms#class-events)
+* [Gui Events](https://github.com/JanSharp/JanSharpsGuiLibrary/wiki/Terms#gui-events)
 
 ```lua
 {
@@ -102,7 +102,7 @@ Relevant references:
 
 
   -- the class events
-  -- https://github.com/JanSharp/Jan1i3sGuiLibrary/wiki/Terms#class-events
+  -- https://github.com/JanSharp/JanSharpsGuiLibrary/wiki/Terms#class-events
   on_elem_created = function(GuiClassInst self),
   on_create = function(GuiClassInst self),
   on_destroy = function(GuiClassInst self),
@@ -115,7 +115,7 @@ Relevant references:
     -- (i only see this being useful for debugging)
     
     -- if it is a function, the function will be called when an inst gets created
-    -- if it returns true, the event handler gets subscribed, otherwise not
+    -- if it returns true, the event handler gets subscribed, otherwise it does not
 
     -- these also get evaluated on_load, so make sure this is deterministic
   },
@@ -123,7 +123,7 @@ Relevant references:
   [event_name] = function(self, event),
   ...
   -- event handlers. on_click would be one for example
-  -- https://github.com/JanSharp/Jan1i3sGuiLibrary/wiki/Terms#gui-events
+  -- https://github.com/JanSharp/JanSharpsGuiLibrary/wiki/Terms#gui-events
 
   [any] = any,
   ...
@@ -136,7 +136,7 @@ Relevant references:
 ``GuiClassDefinition``s get converted to ``GuiClasse``s when registered.
 
 Relevant references:
-* [Gui Handler](https://github.com/JanSharp/Jan1i3sGuiLibrary/wiki/Gui-Handler)
+* [Gui Handler](https://github.com/JanSharp/JanSharpsGuiLibrary/wiki/Gui-Handler)
 
 ```lua
 {
@@ -146,7 +146,7 @@ Relevant references:
   __index = GuiClass, -- self
 
   -- see respective functions for documentation
-  -- https://github.com/JanSharp/Jan1i3sGuiLibrary/wiki/Gui-Handler
+  -- https://github.com/JanSharp/JanSharpsGuiLibrary/wiki/Gui-Handler
   add = function(parent, class_name, name, ...) -> inst, -- gui_handler.add_child
   add_definition = function(parent, child) -> inst, -- gui_handler.add_child_definition
   add_children = function(parent, children), -- gui_handler.add_children
