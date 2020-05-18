@@ -18,7 +18,7 @@ The examples (will) cover all features of the library
 -- registering a class (see 1)
 -- creating a class (see 2)
 
-local gui_handler = require("__JanSharpsGuiLibrary__/gui-handler")
+local gui_handler = require("__JanSharpsGuiLibrary__/gui-handler.lua")
 
 gui_handler.register_class{ -- 1
   class_name = "hello-world",
@@ -46,7 +46,7 @@ end)
 -- use of elem_mods (see 1)
 -- use of style_mods (see 2)
 
-local gui_handler = require("__JanSharpsGuiLibrary__/gui-handler")
+local gui_handler = require("__JanSharpsGuiLibrary__/gui-handler.lua")
 
 gui_handler.register_class{
   class_name = "hello-world",
@@ -81,7 +81,7 @@ end)
 -- new:
 -- use of parameters (see 1)
 
-local gui_handler = require("__JanSharpsGuiLibrary__/gui-handler")
+local gui_handler = require("__JanSharpsGuiLibrary__/gui-handler.lua")
 
 gui_handler.register_class{
   class_name = "hello-world",
@@ -115,7 +115,7 @@ end)
 -- on_click event handling (see 2)
 -- use of children (in simple-events class) (see 3)
 
-local gui_handler = require("__JanSharpsGuiLibrary__/gui-handler")
+local gui_handler = require("__JanSharpsGuiLibrary__/gui-handler.lua")
 
 gui_handler.register_class{ -- 1
   class_name = "simple-button",
@@ -165,8 +165,8 @@ end)
 -- use of basic class event handling (see 2)
 -- use of GuiClassInstChildDefinition parameters (see 3)
 
-local gui_handler = require("__JanSharpsGuiLibrary__/gui-handler")
-require("__JanSharpsGuiLibrary__/basic-classes")
+local gui_handler = require("__JanSharpsGuiLibrary__/gui-handler.lua")
+require("__JanSharpsGuiLibrary__/basic-classes.lua")
 
 gui_handler.register_class{
   class_name = "basic-classes",
@@ -208,8 +208,8 @@ end)
 -- in combination with basic classes (see 2 x2)
 -- destroy function (see 3)
 
-local gui_handler = require("__JanSharpsGuiLibrary__/gui-handler")
-require("__JanSharpsGuiLibrary__/basic-classes")
+local gui_handler = require("__JanSharpsGuiLibrary__/gui-handler.lua")
+require("__JanSharpsGuiLibrary__/basic-classes.lua")
 
 gui_handler.register_class{
   class_name = "passed-parent",
